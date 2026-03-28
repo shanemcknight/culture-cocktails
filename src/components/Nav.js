@@ -24,6 +24,7 @@ export default function Nav() {
 
   const links = [
     { href: '/services', label: 'Services' },
+    { href: '/ai-systems', label: 'AI Systems' },
     { href: '/#work', label: 'Work' },
     { href: '/about', label: 'About' },
     { href: '/process', label: 'Process' },
