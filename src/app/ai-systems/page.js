@@ -85,6 +85,21 @@ export default function AiSystemsPage() {
       label: 'HubSpot + QuickBooks + Forms',
       desc: 'A single intake form now auto-creates a HubSpot contact, logs a QuickBooks estimate, and fires a Slack alert. Zero manual entry.',
     },
+    {
+      stat: '21',
+      label: 'Live Email Flows',
+      desc: 'Full email marketing infrastructure built from scratch — automated flows, behavioral triggers, audience segmentation, and custom HTML templates for both DTC and B2B audiences. Each with distinct voice, design, and conversion paths.',
+    },
+    {
+      stat: '3',
+      label: 'Campaigns Launched in One Morning',
+      desc: 'Named partner campaign, DTC win-back sequence, and B2B wholesale reactivation — all three built, loaded into Klaviyo, segmented, and set live in a single working session.',
+    },
+    {
+      stat: '90-day',
+      label: 'Revenue Growth Plan',
+      desc: 'Market analysis, channel-by-channel revenue modeling, social media content calendar across four platforms, and a fully prioritized action plan — built collaboratively in real-time and delivered the same session it was requested.',
+    },
   ];
 
   const integrations = [
