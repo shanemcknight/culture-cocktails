@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { supabaseAdmin } from '@/lib/supabaseAdmin';
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'culturecocktails2026';
 
@@ -23,7 +23,7 @@ export async function PUT(request) {
     }
 
     // Get all projects sorted by display_order
-    const { data: projects, error: fetchError } = await supabase
+    const { data: projects, error: fetchError } = await supabaseAdmin
       .from('projects')
       .select('id, display_order')
       .order('display_order', { ascending: true, nullsFirst: false })
@@ -51,12 +51,12 @@ export async function PUT(request) {
     const orderA = currentProject.display_order ?? currentIndex;
     const orderB = swapProject.display_order ?? swapIndex;
 
-    const { error: updateError1 } = await supabase
+    const { error: updateError1 } = await supabaseAdmin
       .from('projects')
       .update({ display_order: orderB })
       .eq('id', currentProject.id);
 
-    const { error: updateError2 } = await supabase
+    const { error: updateError2 } = await supabaseAdmin
       .from('projects')
       .update({ display_order: orderA })
       .eq('id', swapProject.id);
@@ -80,7 +80,7 @@ export async function POST(request) {
 
   try {
     // Get all projects sorted by current order
-    const { data: projects, error: fetchError } = await supabase
+    const { data: projects, error: fetchError } = await supabaseAdmin
       .from('projects')
       .select('id, display_order')
       .order('display_order', { ascending: true, nullsFirst: false })
@@ -94,7 +94,7 @@ export async function POST(request) {
     let updated = 0;
     for (let i = 0; i < projects.length; i++) {
       if (projects[i].display_order === null || projects[i].display_order === undefined) {
-        await supabase
+        await supabaseAdmin
           .from('projects')
           .update({ display_order: i })
           .eq('id', projects[i].id);

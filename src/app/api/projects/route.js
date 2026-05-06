@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { supabaseAdmin } from '@/lib/supabaseAdmin';
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'culturecocktails2026';
 
@@ -47,7 +48,7 @@ export async function POST(request) {
     const project = await request.json();
 
     // Get the current max display_order so new projects go to the end
-    const { data: existing } = await supabase
+    const { data: existing } = await supabaseAdmin
       .from('projects')
       .select('display_order')
       .order('display_order', { ascending: false })
@@ -70,7 +71,7 @@ export async function POST(request) {
       display_order: maxOrder + 1,
     };
 
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from('projects')
       .insert([newProject])
       .select()
@@ -118,7 +119,7 @@ export async function PUT(request) {
     if (updates.display_order !== undefined) dbUpdates.display_order = updates.display_order;
     if (updates.displayOrder !== undefined) dbUpdates.display_order = updates.displayOrder;
 
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from('projects')
       .update(dbUpdates)
       .eq('id', id)
@@ -146,7 +147,7 @@ export async function DELETE(request) {
     const { id } = await request.json();
     if (!id) return NextResponse.json({ error: 'Missing project id' }, { status: 400 });
 
-    const { error } = await supabase
+    const { error } = await supabaseAdmin
       .from('projects')
       .delete()
       .eq('id', id);
